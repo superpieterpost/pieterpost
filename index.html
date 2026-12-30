@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>inboxpost.nl — 403</title>
+  <style>
+    :root {
+      --bg: #f4f0e6;
+      --card: #fffcf7;
+      --ink: #1c1917;
+      --muted: #5c554e;
+      --accent: #b43222;
+      --accent-soft: #fae9e6;
+      --border: #e2dacb;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #13110f;
+        --card: #1c1916;
+        --ink: #f4efe6;
+        --muted: #b5ada2;
+        --accent: #e56350;
+        --accent-soft: #361c18;
+        --border: #312b25;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 1.5rem;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    main {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.75rem;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.08);
+    }
+
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .stamp {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 2px dashed var(--accent);
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      transform: rotate(-2deg);
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.2rem;
+      background: var(--bg);
+    }
+
+    .lang-switch button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 0.35rem 0.72rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .lang-switch button[aria-pressed="true"] {
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .photo-wrap {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      margin-bottom: 1.25rem;
+    }
+
+    .photo-wrap img {
+      display: block;
+      width: 100%;
+      max-height: 320px;
+      object-fit: cover;
+    }
+
+    h1 {
+      margin: 0 0 0.55rem;
+      font-size: 1.65rem;
+      line-height: 1.2;
+    }
+
+    p {
+      margin: 0 0 0.9rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .note {
+      font-size: 0.9rem;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="top">
+      <span class="stamp" data-i18n="stamp">403 · Doodlopend</span>
+      <div class="lang-switch" role="group" aria-label="Taal / Language">
+        <button type="button" data-lang="nl" aria-pressed="true">NL</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+
+    <div class="photo-wrap">
+      <img src="postman.jpg" alt="Pieter Post houdt de wacht" data-i18n-alt="alt" />
+    </div>
+
+    <h1 data-i18n="title">Geen toegang. Zelfs met sirene op het dak niet.</h1>
+    <p data-i18n="body">
+      <strong>inboxpost.nl</strong> is een eigen privédomein — geen podium, geen archief voor voorbijgangers en geen plek waar je zomaar achterom kunt kijken. Hier draait alleen wat achter de schermen hoort.
+    </p>
+    <p class="note" data-i18n="note">
+      Verdwaald via een link of oude bladwijzer? Mooi moment om weer om te draaien.
+    </p>
+  </main>
+
+  <script>
+    const copy = {
+      nl: {
+        lang: "nl",
+        stamp: "403 · Doodlopend",
+        alt: "Pieter Post houdt de wacht bij een privédomein",
+        title: "Geen toegang. Zelfs met sirene op het dak niet.",
+        body: "<strong>inboxpost.nl</strong> is een eigen privédomein — geen podium, geen archief voor voorbijgangers en geen plek waar je zomaar achterom kunt kijken. Hier draait alleen wat achter de schermen hoort.",
+        note: "Verdwaald via een link of oude bladwijzer? Mooi moment om weer om te draaien."
+      },
+      en: {
+        lang: "en",
+        stamp: "403 · Dead End",
+        alt: "Postman Pat guarding a private domain",
+        title: "Access denied. Even with lights and sirens.",
+        body: "<strong>inboxpost.nl</strong> is a private domain — no stage, no public archive, and no backdoor for passers-by. Only what belongs behind the scenes runs here.",
+        note: "Ended up here via a stray link or bookmark? Good cue to turn around."
+      }
+    };
+
+    const buttons = document.querySelectorAll("[data-lang]");
+    const nodes = document.querySelectorAll("[data-i18n]");
+    const altNode = document.querySelector("[data-i18n-alt]");
+
+    function setLang(lang) {
+      const t = copy[lang] || copy.nl;
+      document.documentElement.lang = t.lang;
+      nodes.forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (key === "body") el.innerHTML = t[key];
+        else el.textContent = t[key];
+      });
+      if (altNode) altNode.alt = t.alt;
+      buttons.forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
+      });
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => setLang(btn.dataset.lang));
+    });
+
+    const browserLang = (navigator.language || "nl").toLowerCase();
+    if (browserLang.startsWith("en")) setLang("en");
+  </script>
+</body>
+</html>
