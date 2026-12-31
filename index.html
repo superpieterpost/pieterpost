@@ -130,7 +130,109 @@
       border-radius: 12px;
       background: var(--bg);
       border: 1px solid var(--border);
-      margin-bottom: 0;
+      margin-bottom: 1rem;
+    }
+
+    .trivia-box {
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      padding: 1rem;
+    }
+
+    .trivia-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .trivia-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .trivia-tabs {
+      display: inline-flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .trivia-tabs button,
+    .next-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.38rem 0.72rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .trivia-tabs button[aria-selected="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .trivia-card {
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 0.9rem;
+    }
+
+    .trivia-img-wrap {
+      display: none;
+      margin-bottom: 0.75rem;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .trivia-img-wrap.has-img {
+      display: block;
+    }
+
+    .trivia-img-wrap img {
+      display: block;
+      width: 100%;
+      max-height: 200px;
+      object-fit: cover;
+    }
+
+    .trivia-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .trivia-text {
+      margin: 0 0 0.8rem;
+      color: var(--ink);
+      font-size: 0.94rem;
+      line-height: 1.55;
+    }
+
+    .trivia-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .trivia-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
     }
   </style>
 </head>
@@ -150,39 +252,193 @@
 
     <h1 data-i18n="title">Geen toegang</h1>
     <p data-i18n="body">
-      <strong>inboxpost.nl</strong> is een eigen privédomein — geen website, geen archief voor voorbijgangers.
+      <strong>inboxpost.nl</strong> is een eigen privédomein — geen website, geen webapplicatie.
     </p>
     <p class="note" data-i18n="note">
       Verdwaald via een link of oude bladwijzer? Mooi moment om weer om te draaien.
     </p>
+
+    <section class="trivia-box" aria-label="Zinloze feitjes">
+      <div class="trivia-header">
+        <span class="trivia-title" data-i18n="triviaTitle">Om je verspilde tijd goed te maken:</span>
+        <div class="trivia-tabs" role="tablist">
+          <button type="button" role="tab" data-cat="animals" aria-selected="true" data-i18n="tabAnimals">
+            Dieren (5)
+          </button>
+          <button type="button" role="tab" data-cat="mail" aria-selected="false" data-i18n="tabMail">
+            Post (5)
+          </button>
+        </div>
+      </div>
+
+      <div class="trivia-card">
+        <div class="trivia-img-wrap" id="triviaImgWrap">
+          <img id="triviaImg" src="" alt="" />
+        </div>
+        <div class="trivia-meta">
+          <span id="triviaTag"></span>
+          <span id="triviaCounter">1 / 5</span>
+        </div>
+        <p class="trivia-text" id="triviaText"></p>
+        <div class="trivia-footer">
+          <span class="trivia-sub" data-i18n="triviaSub">Klik door voor nog meer onzin.</span>
+          <button type="button" class="next-btn" id="nextFactBtn" data-i18n="nextBtn">Volgend feitje →</button>
+        </div>
+      </div>
+    </section>
   </main>
 
   <script>
+    // Vul hier zelf je bestandsnamen in (bijv. "dier1.jpg") om een plaatje bij een feitje te tonen.
+    // Laat "" leeg als je nog geen plaatje wilt tonen.
+    const trivia = {
+      animals: [
+        {
+          img: "",
+          alt: { nl: "Plaatje bij dierenfeitje 1", en: "Animal fact 1 image" },
+          nl: "Zeepaardjes hebben geen maag en zijn zulke matige zwemmers dat ze bij storm uitgeput kunnen raken.",
+          en: "Seahorses have no stomach and are such mediocre swimmers that rough weather can exhaust them."
+        },
+        {
+          img: "",
+          alt: { nl: "Plaatje bij dierenfeitje 2", en: "Animal fact 2 image" },
+          nl: "Wombats poepen in blokjes, zodat hun keutels niet zomaar van een rots afrollen.",
+          en: "Wombats produce cube-shaped droppings so they don't roll away."
+        },
+        {
+          img: "",
+          alt: { nl: "Plaatje bij dierenfeitje 3", en: "Animal fact 3 image" },
+          nl: "Zeeotters slapen soms poot in poot zodat ze niet van elkaar afdrijven.",
+          en: "Sea otters sometimes nap holding paws so they don't drift apart."
+        },
+        {
+          img: "",
+          alt: { nl: "Plaatje bij dierenfeitje 4", en: "Animal fact 4 image" },
+          nl: "Vlinders proeven met hun poten — ze hoeven alleen maar ergens op te landen.",
+          en: "Butterflies taste with their feet just by landing on something."
+        },
+        {
+          img: "",
+          alt: { nl: "Plaatje bij dierenfeitje 5", en: "Animal fact 5 image" },
+          nl: "Koeien hebben beste vrienden en kunnen gestrest raken als ze gescheiden worden.",
+          en: "Cows form best friendships and can get stressed when separated."
+        }
+      ],
+      mail: [
+        {
+          img: "",
+          alt: { nl: "Plaatje bij postfeitje 1", en: "Mail fact 1 image" },
+          nl: "De allereerste e-mail uit 1971 had een inhoud die de verzender zich niet eens meer kon herinneren.",
+          en: "The first email in 1971 had contents the sender couldn't even remember."
+        },
+        {
+          img: "",
+          alt: { nl: "Plaatje bij postfeitje 2", en: "Mail fact 2 image" },
+          nl: "Postzegels met lijm bespaarden de wereld op den duur een hoop losse briefjes en geknoei.",
+          en: "Gummed and self-stick stamps eventually saved a lot of awkward envelope-licking."
+        },
+        {
+          img: "",
+          alt: { nl: "Plaatje bij postfeitje 3", en: "Mail fact 3 image" },
+          nl: "Er is ooit serieus geëxperimenteerd met postduiven voor navigatie — tot satellieten het overnamen.",
+          en: "Pigeons were once seriously tested for guidance before satellites took over."
+        },
+        {
+          img: "",
+          alt: { nl: "Plaatje bij postfeitje 4", en: "Mail fact 4 image" },
+          nl: "Een brievenbus op de hoek is de stille getuige van duizenden 'ik ben bijna thuis'-smoesjes.",
+          en: "Street mailboxes are silent witnesses to countless pre-smartphone excuses."
+        },
+        {
+          img: "",
+          alt: { nl: "Plaatje bij postfeitje 5", en: "Mail fact 5 image" },
+          nl: "Het @-teken bestond al eeuwen vóór e-mail als boekhoudkundige afkorting.",
+          en: "The @ symbol existed centuries before email as accounting shorthand."
+        }
+      ]
+    };
+
     const copy = {
       nl: {
         lang: "nl",
         stamp: "403 · Doodlopend",
         alt: "Pieter Post houdt de wacht bij een privédomein",
         title: "Geen toegang",
-        body: "<strong>inboxpost.nl</strong> is een eigen privédomein — geen website, geen archief voor voorbijgangers.",
-        note: "Verdwaald via een link of oude bladwijzer? Mooi moment om weer om te draaien."
+        body: "<strong>inboxpost.nl</strong> is een eigen privédomein — geen website, geen webapplicatie.",
+        note: "Verdwaald via een link of oude bladwijzer? Mooi moment om weer om te draaien.",
+        triviaTitle: "Om je verspilde tijd goed te maken:",
+        tabAnimals: "Dieren (5)",
+        tabMail: "Post (5)",
+        tagAnimals: "Zinloos dierenfeitje",
+        tagMail: "Zinloos postfeitje",
+        triviaSub: "Klik door voor nog meer onzin.",
+        nextBtn: "Volgend feitje →"
       },
       en: {
         lang: "en",
         stamp: "403 · Dead End",
         alt: "Postman Pat guarding a private domain",
         title: "Access denied",
-        body: "<strong>inboxpost.nl</strong> is a private domain — no website, no public archive.",
-        note: "Ended up here via a stray link or bookmark? Please turn around."
+        body: "<strong>inboxpost.nl</strong> is a private domain — no website, no webapplication.",
+        note: "Ended up here via a stray link or bookmark? Please turn around.",
+        triviaTitle: "To make up for your wasted time:",
+        tabAnimals: "Animals (5)",
+        tabMail: "Mail (5)",
+        tagAnimals: "Useless animal fact",
+        tagMail: "Useless mail fact",
+        triviaSub: "Click through for more nonsense.",
+        nextBtn: "Next fact →"
       }
     };
+
+    let currentLang = "nl";
+    let currentCat = "animals";
+    const indices = { animals: 0, mail: 0 };
 
     const buttons = document.querySelectorAll("[data-lang]");
     const nodes = document.querySelectorAll("[data-i18n]");
     const altNode = document.querySelector("[data-i18n-alt]");
+    const tabButtons = document.querySelectorAll("[data-cat]");
+    const nextBtn = document.getElementById("nextFactBtn");
+    const triviaImgWrap = document.getElementById("triviaImgWrap");
+    const triviaImg = document.getElementById("triviaImg");
+    const triviaTag = document.getElementById("triviaTag");
+    const triviaCounter = document.getElementById("triviaCounter");
+    const triviaText = document.getElementById("triviaText");
+
+    function renderTrivia() {
+      const list = trivia[currentCat];
+      const idx = indices[currentCat];
+      const item = list[idx];
+      const t = copy[currentLang] || copy.nl;
+
+      triviaTag.textContent = currentCat === "animals" ? t.tagAnimals : t.tagMail;
+      triviaCounter.textContent = `${idx + 1} / ${list.length}`;
+      triviaText.textContent = item[currentLang] || item.nl;
+
+      const src = (item.img || "").trim();
+      if (src) {
+        triviaImg.src = src;
+        triviaImg.alt = (item.alt && (item.alt[currentLang] || item.alt.nl)) || "";
+        triviaImgWrap.classList.add("has-img");
+      } else {
+        triviaImg.removeAttribute("src");
+        triviaImg.alt = "";
+        triviaImgWrap.classList.remove("has-img");
+      }
+
+      tabButtons.forEach((btn) => {
+        btn.setAttribute("aria-selected", String(btn.dataset.cat === currentCat));
+      });
+    }
+
+    triviaImg.addEventListener("error", () => {
+      triviaImgWrap.classList.remove("has-img");
+    });
 
     function setLang(lang) {
-      const t = copy[lang] || copy.nl;
+      currentLang = copy[lang] ? lang : "nl";
+      const t = copy[currentLang];
       document.documentElement.lang = t.lang;
       nodes.forEach((el) => {
         const key = el.getAttribute("data-i18n");
@@ -191,16 +447,30 @@
       });
       if (altNode) altNode.alt = t.alt;
       buttons.forEach((btn) => {
-        btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
+        btn.setAttribute("aria-pressed", String(btn.dataset.lang === currentLang));
       });
+      renderTrivia();
     }
 
     buttons.forEach((btn) => {
       btn.addEventListener("click", () => setLang(btn.dataset.lang));
     });
 
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentCat = btn.dataset.cat;
+        renderTrivia();
+      });
+    });
+
+    nextBtn.addEventListener("click", () => {
+      const list = trivia[currentCat];
+      indices[currentCat] = (indices[currentCat] + 1) % list.length;
+      renderTrivia();
+    });
+
     const browserLang = (navigator.language || "nl").toLowerCase();
-    if (browserLang.startsWith("en")) setLang("en");
+    setLang(browserLang.startsWith("en") ? "en" : "nl");
   </script>
 </body>
 </html>
